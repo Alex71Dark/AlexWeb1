@@ -7,7 +7,7 @@ router.get('/', (req, res) => {
     if(error){
       console.error("no se pueden acceder a los datos");
     }else{
-      res.send(results);
+      res.render("index",{peliculas: results});
     }
   });
 });

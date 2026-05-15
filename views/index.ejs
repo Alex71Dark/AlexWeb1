@@ -1,16 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 </head>
 <body>
-  <h1>HELLO Autor</h1>
-  <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-    Explicabo praesentium at ad maiores obcaecati eius quasi voluptatem, 
-    ipsa culpa optio voluptates aliquam rerum nemo, laboriosam porro iste? 
-    Sequi, libero laudantium.</P>
+
+    <header>
+        <nav class="navbar navbar-dark bg-dark">
+            <div class="container-fluid">
+                <span class="navbar-brand mb-0 h1">Cartelera de Películas</span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container mt-3">
+          <div class="alert alert-primary">
+            <h2 class="mb-3">Peliculas registradas</h2>
+            <a href="./create">Registrar</a>
+          </div>
+            <table class="table table-sm table-striped table-hover border">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Duración (min)</th>
+                        <th>Estreno (Año)</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (typeof peliculas !== 'undefined' && peliculas.length > 0) { %>
+                        <% peliculas.forEach((pelicula, index) => { %>
+                            <tr>
+                                <td><%= pelicula.id %></td>
+                                <td><%= pelicula.titulo %></td>
+                                <td><%= pelicula.duracionmin %></td>
+                                <td><%= pelicula.estreno %></td>
+                                <td>
+                                    <a href="/eliminar/<%= pelicula.id %>" class="btn btn-sm btn-danger" onclick="return confirm('¿Estás seguro?')">Eliminar</a>
+                                    <a href="/editar/<%= pelicula.id %>" class="btn btn-sm btn-info text-white">Editar</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5" class="text-center">No hay películas registradas.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light border-top">
+        <div class="container text-center">
+            <span class="text-muted">&copy; 2024 Mi Aplicación de Películas - Pie de página</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

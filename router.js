@@ -3,16 +3,29 @@ const router = express.Router();
 const conexion = require('./database/db');
 
 router.get('/', (req, res) => {
-  res.send('Hello LordDark, Welcome to WebServer');
-})
+  conexion.query("SELECT * FROM peliculas", (error, results) => {
+    if(error){
+      console.error("no se pueden acceder a los datos");
+    }else{
+      res.send(results);
+    }
+  });
+});
 
 router.get('/desarrollador', (req, res) => {
-  res.send('Viva la TIA');
-})
+  res.send('Michael Alexander Sánchez Siesquén');
+});
 
 router.get('/carrera', (req, res) => {
   res.render('index');
-})
+});
 
+router.get('/create', (req, res) => {
+  res.render('create');
+});
+
+router.get('/edit', (req, res) => {
+  res.render('edit');
+});
 
 module.exports = router;
